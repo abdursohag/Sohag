@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Therapy": {
+      "title": "Therapy",
+      "description": "An IV therapy service offered by the lounge.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the therapy" },
+        "description": { "type": "string", "description": "Deep description of therapy" },
+        "shortDescription": { "type": "string", "description": "Concise summary" },
+        "price": { "type": "number", "description": "Price in local currency" },
+        "duration": { "type": "string", "description": "Estimated time (e.g., '45 mins')" },
+        "benefits": { "type": "array", "description": "List of health benefits" },
+        "category": { "type": "string", "description": "Wellness, Recovery, Beauty, etc." },
+        "image": { "type": "string", "description": "URL to therapy image" }
+      },
+      "required": ["name", "description", "price", "duration"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "An appointment for an IV therapy.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "therapyId": { "type": "string" },
+        "therapyName": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "phoneNumber": { "type": "string" },
+        "specialInstructions": { "type": "string" }
+      },
+      "required": ["userId", "therapyId", "date", "time", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public and private information about a user.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "phoneNumber": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/therapies/{therapyId}": {
+      "schema": "Therapy",
+      "description": "The shared catalog of services."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Appointments for services."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public user profiles."
+    },
+    "/users/{userId}/private/sensitive": {
+      "schema": "UserProfile",
+      "description": "Private user data (PII)."
+    }
+  }
+}
